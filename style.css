@@ -1,0 +1,355 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #030712;
+    --panel: rgba(12, 22, 42, 0.88);
+    --border: rgba(113, 170, 255, 0.2);
+    --blue: #42a5ff;
+    --cyan: #4de8ff;
+    --white: #edf6ff;
+    --muted: #91a6c5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background:
+        radial-gradient(ellipse at 50% 40%, #10234a 0%, transparent 48%),
+        radial-gradient(ellipse at 10% 90%, #101a3c 0%, transparent 35%),
+        var(--bg);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* پس زمینه ستاره ای */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 80px, #8bcfff, transparent),
+        radial-gradient(2px 2px at 160px 140px, #fff, transparent),
+        radial-gradient(1px 1px at 230px 40px, #fff, transparent);
+    background-size: 270px 190px;
+    opacity: 0.55;
+}
+
+/* نوار بالایی */
+
+header {
+    height: 76px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(3, 10, 25, 0.8);
+    backdrop-filter: blur(18px);
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    font-family: Arial, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: var(--cyan);
+    text-shadow: 0 0 18px #25cfff;
+}
+
+.header-text {
+    font-size: 15px;
+    color: #d7eaff;
+}
+
+.status {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 1px;
+    color: #5cffb2;
+    border: 1px solid rgba(92, 255, 178, 0.25);
+    background: rgba(92, 255, 178, 0.07);
+    padding: 9px 13px;
+    border-radius: 30px;
+}
+
+/* عنوان اصلی */
+
+main {
+    width: 92%;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.title {
+    text-align: center;
+    padding: 38px 0 25px;
+}
+
+.title h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    background: linear-gradient(90deg, #fff, #66caff, #9b8cff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 20px rgba(66, 165, 255, 0.25));
+}
+
+.title p {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* محیط منظومه شمسی */
+
+.universe {
+    position: relative;
+    height: 570px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    background:
+        radial-gradient(ellipse at center, rgba(20, 45, 85, 0.24), transparent 70%),
+        rgba(4, 10, 25, 0.58);
+    box-shadow:
+        0 0 45px rgba(25, 110, 255, 0.08),
+        inset 0 0 70px rgba(36, 91, 170, 0.08);
+}
+
+.universe::before {
+    content: "SOLAR SYSTEM / LIVE SIMULATION";
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    color: rgba(130, 190, 255, 0.6);
+    font: 10px Arial, sans-serif;
+    letter-spacing: 2px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#solar-system {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+#solar-system canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* پنل اطلاعات سیاره ها */
+
+.info-panel {
+    position: absolute;
+    top: 50%;
+    right: 22px;
+    transform: translateY(-50%);
+    width: 285px;
+    padding: 22px;
+    border: 1px solid rgba(91, 170, 255, 0.28);
+    border-radius: 20px;
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
+    z-index: 3;
+}
+
+.info-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--cyan);
+    font: 10px Arial, sans-serif;
+    letter-spacing: 1.5px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+#planet-symbol {
+    font-size: 23px;
+}
+
+.info-panel h2 {
+    font-size: 25px;
+    margin: 17px 0 9px;
+    color: white;
+}
+
+#planet-description {
+    font-size: 12px;
+    line-height: 2;
+    color: var(--muted);
+    min-height: 48px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 19px;
+}
+
+.stat {
+    min-height: 70px;
+    padding: 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    background: rgba(71, 126, 201, 0.09);
+    border: 1px solid rgba(113, 170, 255, 0.12);
+    border-radius: 12px;
+}
+
+.stat span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.stat strong {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #8bdcff;
+    direction: ltr;
+    text-align: right;
+}
+
+.hint {
+    margin-top: 17px;
+    padding: 10px;
+    background: rgba(77, 232, 255, 0.07);
+    border-radius: 9px;
+    color: #8bdcff;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* کنترل های شبیه ساز */
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 22px 0;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: rgba(10, 20, 40, 0.78);
+    backdrop-filter: blur(15px);
+}
+
+button {
+    border: 1px solid rgba(77, 190, 255, 0.35);
+    background: linear-gradient(135deg, #123c70, #126b91);
+    color: white;
+    padding: 12px 19px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(39, 177, 255, 0.25);
+    background: linear-gradient(135deg, #1761a9, #1596b9);
+}
+
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c4d9f6;
+    font-size: 12px;
+}
+
+#speed {
+    accent-color: var(--cyan);
+    cursor: pointer;
+    width: 130px;
+}
+
+#speed-value {
+    font: bold 13px Arial, sans-serif;
+    color: var(--cyan);
+    min-width: 30px;
+}
+
+/* پایین صفحه */
+
+footer {
+    text-align: center;
+    padding: 22px 10px;
+    border-top: 1px solid var(--border);
+    color: #617997;
+    font: 10px Arial, sans-serif;
+    letter-spacing: 1.5px;
+}
+
+/* نمایش در موبایل */
+
+@media (max-width: 800px) {
+    header {
+        padding: 0 15px;
+    }
+
+    .header-text {
+        display: none;
+    }
+
+    main {
+        width: 95%;
+    }
+
+    .universe {
+        height: 760px;
+    }
+
+    .info-panel {
+        top: auto;
+        bottom: 15px;
+        right: 50%;
+        transform: translateX(50%);
+        width: min(90%, 340px);
+        padding: 15px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat {
+        min-height: 58px;
+    }
+
+    .controls {
+        gap: 12px;
+    }
+
+    .speed-control {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+}
