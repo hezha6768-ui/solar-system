@@ -5,7 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>SOLAR SYSTEM EXPLORER</title>
+    <meta name="theme-color" content="#030712">
+    <meta name="description" content="Space Explorer - یک سفر تعاملی و علمی در منظومه شمسی">
+
+    <title>Space Explorer | کاوشگر فضا</title>
 
     <link rel="stylesheet" href="style.css">
 
@@ -20,97 +23,266 @@
 
 <body>
 
-    <header>
-        <div class="logo">☀ SOLAR SYSTEM</div>
+    <!-- پس‌زمینه و منظومه شمسی -->
+    <main class="app">
 
-        <div class="header-text">
-            کاوشگر منظومه شمسی
-        </div>
+        <header class="top-header">
+            <div class="logo">
+                <span class="logo-icon">✦</span>
+                <span>SPACE EXPLORER</span>
+            </div>
 
-        <div class="status">
-            ● SYSTEM ONLINE
-        </div>
-    </header>
+            <div class="header-status">
+                <span class="status-dot"></span>
+                SYSTEM ONLINE
+            </div>
+        </header>
 
-    <main>
+        <!-- عنوان اصلی -->
+        <section class="hero">
+            <div class="hero-tag">INTERACTIVE SOLAR SYSTEM</div>
 
-        <div class="title">
-            <h1>منظومه شمسی</h1>
-            <p>سفری تعاملی به دنیای شگفت‌انگیز سیاره‌ها</p>
-        </div>
+            <h1>
+                به دنیای
+                <span>بی‌کران فضا</span>
+                خوش آمدید
+            </h1>
 
-        <section class="universe">
+            <p>
+                منظومه شمسی را کاوش کنید، سیاره‌ها را انتخاب کنید
+                و با شگفتی‌های جهان آشنا شوید.
+            </p>
+        </section>
+
+        <!-- نمایش سه‌بعدی منظومه شمسی -->
+        <section class="universe-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="small-label">3D SIMULATION</span>
+                    <h2>منظومه شمسی</h2>
+                </div>
+
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    LIVE
+                </div>
+            </div>
 
             <div id="solar-system"></div>
 
-            <div class="info-panel" id="info-panel">
+            <div class="simulation-hint">
+                برای مشاهده اطلاعات، روی خورشید یا یکی از سیاره‌ها کلیک کنید.
+                ماه را نیز می‌توانید در کنار زمین انتخاب کنید.
+            </div>
 
-                <div class="info-header">
-                    <span>PLANET INFORMATION</span>
-                    <span id="planet-symbol">☀</span>
+            <!-- کنترل‌های شبیه‌سازی -->
+            <div class="simulation-controls">
+
+                <button id="pause-btn" class="control-btn">
+                    <span>Ⅱ</span>
+                    توقف
+                </button>
+
+                <div class="speed-control">
+                    <label for="speed">سرعت حرکت</label>
+
+                    <input
+                        type="range"
+                        id="speed"
+                        min="0"
+                        max="5"
+                        step="0.1"
+                        value="1"
+                    >
+
+                    <span id="speed-value">1.0x</span>
                 </div>
 
-                <h2 id="planet-name">خورشید</h2>
+                <button id="reset-btn" class="control-btn">
+                    <span>↻</span>
+                    بازنشانی
+                </button>
 
-                <p id="planet-description">
-                    مرکز منظومه شمسی و منبع اصلی نور و انرژی آن
-                </p>
+            </div>
 
-                <div class="stats">
+        </section>
 
-                    <div class="stat">
+        <!-- پنل اطلاعات اجرام آسمانی -->
+        <section class="information-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="small-label">CELESTIAL INFORMATION</span>
+                    <h2>اطلاعات اجرام آسمانی</h2>
+                </div>
+            </div>
+
+            <div class="planet-information">
+
+                <div class="planet-title">
+                    <div class="planet-symbol" id="planet-symbol">☀</div>
+
+                    <div>
+                        <h3 id="planet-name">خورشید</h3>
+
+                        <p id="planet-description">
+                            ستاره مرکزی منظومه شمسی و منبع اصلی نور و انرژی زمین.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+
+                    <div class="info-card">
                         <span>قطر</span>
                         <strong id="planet-diameter">1,392,700 km</strong>
                     </div>
 
-                    <div class="stat">
+                    <div class="info-card">
                         <span>فاصله از خورشید</span>
-                        <strong id="planet-distance">0 km</strong>
+                        <strong id="planet-distance">مرکز منظومه</strong>
                     </div>
 
-                    <div class="stat">
+                    <div class="info-card">
                         <span>مدت گردش</span>
                         <strong id="planet-year">-</strong>
                     </div>
 
-                    <div class="stat">
+                    <div class="info-card">
                         <span>دمای میانگین</span>
                         <strong id="planet-temperature">5,500°C</strong>
                     </div>
 
+                    <div class="info-card">
+                        <span>گرانش</span>
+                        <strong id="planet-gravity">274 m/s²</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <span>تعداد قمرها</span>
+                        <strong id="planet-moons">0</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <span>مدت چرخش محوری</span>
+                        <strong id="planet-rotation">25 تا 35 روز</strong>
+                    </div>
+
+                    <div class="info-card">
+                        <span>نوع جرم آسمانی</span>
+                        <strong id="planet-type">ستاره</strong>
+                    </div>
+
                 </div>
 
-                <div class="hint">
-                    برای مشاهده مشخصات سیاره‌ها روی آن‌ها کلیک کن.
+                <div class="extra-information">
+
+                    <div class="extra-card">
+                        <h4>اتمسفر</h4>
+                        <p id="planet-atmosphere">گازهای داغ</p>
+                    </div>
+
+                    <div class="extra-card">
+                        <h4>ترکیبات اصلی</h4>
+                        <p id="planet-composition">هیدروژن و هلیوم</p>
+                    </div>
+
+                    <div class="extra-card fact-card">
+                        <h4>دانستنی جالب ✦</h4>
+                        <p id="planet-fact">
+                            نور خورشید حدود ۸ دقیقه و ۲۰ ثانیه طول می‌کشد تا به زمین برسد.
+                        </p>
+                    </div>
+
                 </div>
 
             </div>
 
         </section>
 
-        <section class="controls">
+        <!-- دستیار هوشمند نجومی -->
+        <section class="ai-section">
 
-            <button id="pause-btn">⏸ توقف حرکت</button>
+            <div class="section-heading">
+                <div>
+                    <span class="small-label">SPACE KNOWLEDGE ASSISTANT</span>
+                    <h2>دستیار نجومی</h2>
+                </div>
 
-            <div class="speed-control">
-                <label for="speed">سرعت حرکت سیاره‌ها</label>
-                <input type="range" id="speed"
-                    min="0" max="5" step="0.1" value="1">
-                <span id="speed-value">1x</span>
+                <div class="ai-status">
+                    <span class="status-dot"></span>
+                    ASTRO AI 2.0
+                </div>
             </div>
 
-            <button id="reset-btn">↻ بازنشانی</button>
+            <div class="ai-panel">
+
+                <div class="ai-header">
+                    <div class="ai-avatar">✦</div>
+
+                    <div>
+                        <h3>ASTRO AI</h3>
+                        <p>دستیار اطلاعات فضایی شما</p>
+                    </div>
+
+                    <span class="ai-online">ONLINE</span>
+                </div>
+
+                <div
+                    id="ai-chat"
+                    class="ai-chat"
+                    aria-live="polite"
+                >
+                    <div class="ai-message bot-message">
+                        سلام! من ASTRO AI هستم.
+                        می‌توانم درباره سیاره‌ها، خورشید، ماه،
+                        کهکشان‌ها و شگفتی‌های فضا به شما اطلاعات بدهم.
+                        چه چیزی درباره جهان می‌خواهید بدانید؟
+                    </div>
+                </div>
+
+                <div class="ai-input-area">
+
+                    <input
+                        type="text"
+                        id="ai-input"
+                        placeholder="سؤالت درباره فضا رو اینجا بنویس..."
+                        maxlength="500"
+                        autocomplete="off"
+                    >
+
+                    <button id="ai-send" type="button">
+                        ارسال
+                        <span>➤</span>
+                    </button>
+
+                </div>
+
+                <div class="ai-footer">
+                    <span class="status-dot"></span>
+                    OFFLINE KNOWLEDGE BASE
+                </div>
+
+            </div>
 
         </section>
+
+        <!-- پابرگ -->
+        <footer class="footer">
+            <div class="footer-logo">✦ SPACE EXPLORER</div>
+
+            <p>
+                ساخته‌شده با HTML، CSS، JavaScript و کتابخانه Three.js
+            </p>
+
+            <span>Explore Beyond The Stars</span>
+        </footer>
 
     </main>
 
-    <footer>
-        SOLAR SYSTEM EXPLORER | یک سفر علمی به اعماق فضا
-    </footer>
-
+    <!-- فایل جاوااسکریپت -->
     <script type="module" src="script.js"></script>
 
 </body>
 </html>
-
